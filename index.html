@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Business 💘</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(700deg, #ffdde1, #89CFF0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 360px;
+    height: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff5c8a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+  #noBtn {
+    background: #aaa;
+    position: absolute;
+    transition: left 0.15s ease, top 0.15s ease;
+  }
+  #roast {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="game"></div>
+
+<script>
+const game = document.getElementById("game");
+
+/* ---------- INTRO ---------- */
+function showIntro() {
+  game.innerHTML = `
+    <h2>Hiya!</h2>
+    <p>
+      This is a very serious and important activity.<br><br>
+      Please focus.<br>
+      No pressure.
+    </p>
+    <button onclick="showQuiz()">Begin</button>
+  `;
+}
+
+/* ---------- QUIZ ---------- */
+const questions = [
+  { q: "What’s my most annoying habit?", a: ["Being late", "Overthinking", "Existing"] },
+  { q: "Where was our first date?", a: ["Hawksmoor", "Sune", "Equal Parts", "Elliots"] },
+  { q: "Highlight of 2025?", a: ["Oman", "Dubai", "Watching Chelsea beat Morecambe 5-0", "Friday nights in London Fields"] }
+];
+
+let qIndex = 0;
+
+function showQuiz() {
+  if (qIndex < questions.length) {
+    game.innerHTML = `
+      <h2>${questions[qIndex].q}</h2>
+      ${questions[qIndex].a.map(a =>
+        `<button onclick="nextQ()">${a}</button>`
+      ).join("")}
+    `;
+  } else {
+    showFinal();
+  }
+}
+
+function nextQ() {
+  qIndex++;
+  showQuiz();
+}
+
+/* ---------- FINAL GAME ---------- */
+let dodges = 0;
+const MAX_DODGES = 3;
+let noBtn;
+
+function showFinal() {
+  game.innerHTML = `
+    <h2>FINAL QUESTION 💘</h2>
+    <p>
+      Will you be my Valentine<br>
+      and my girlfriend for another year?
+    </p>
+    <button onclick="win()">Yes ❤️</button>
+    <button id="noBtn">No 😐</button>
+    <div id="roast"></div>
+  `;
+
+  noBtn = document.getElementById("noBtn");
+  const roast = document.getElementById("roast");
+
+  placeNoRandom(); // initial placement
+
+  noBtn.addEventListener("mouseenter", (e) => {
+    if (dodges < MAX_DODGES) {
+      dodges++;
+  
+      roast.innerText = dodges === 1
+        ? "Are you being serious!!"
+        : "Excuse you!";
+  
+      placeNoFarFromMouse(e.clientX, e.clientY);
+    }
+  });
+
+
+  noBtn.addEventListener("click", () => {
+    game.innerHTML = `
+      <h2>😏 Unlucky…</h2>
+      <p>You're stuck anyway.</p>
+      <button onclick="win()">Click to Accept fate</button>
+    `;
+  });
+}
+
+function placeNoRandom() {
+  const x = Math.random() * 220;
+  const y = Math.random() * 160;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function placeNoFarFromMouse(mouseX, mouseY) {
+  const cardRect = game.getBoundingClientRect();
+  const MIN_DISTANCE = 140;
+
+  let x, y, attempts = 0;
+
+  do {
+    x = Math.random() * (cardRect.width - 80);
+    y = Math.random() * (cardRect.height - 40);
+
+    const btnX = cardRect.left + x;
+    const btnY = cardRect.top + y;
+
+    const dx = mouseX - btnX;
+    const dy = mouseY - btnY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > MIN_DISTANCE) break;
+
+    attempts++;
+  } while (attempts < 15);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+/* ---------- WIN ---------- */
+function win() {
+  game.innerHTML = `
+    <h2>🎉 SUCCESS 🎉</h2>
+    <p>
+      💘 Valentine secured<br>
+      🧑‍🤝‍🧑 Girlfriend renewed<br>
+      📅 Contract extended another year
+    </p>
+    <p><strong>Non-refundable.</strong></p>
+  `;
+}
+
+/* ---------- START ---------- */
+showIntro();
+</script>
+
+</body>
+</html>
