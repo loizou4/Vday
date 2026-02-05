@@ -18,7 +18,7 @@
     padding: 30px;
     border-radius: 20px;
     width: 360px;
-    height: 320px;
+    height: 330px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
     position: relative;
@@ -69,9 +69,31 @@ function showIntro() {
 
 /* ---------- QUIZ ---------- */
 const questions = [
-  { q: "What’s my most annoying habit?", a: ["Being late", "Overthinking", "Existing"] },
-  { q: "Where was our first date?", a: ["Hawksmoor", "Sune", "Equal Parts", "Elliots"] },
-  { q: "Highlight of 2025?", a: ["Oman", "Dubai", "Watching Chelsea beat Morecambe 5-0", "Friday nights in London Fields"] }
+  {
+    q: "What’s my most annoying habit?",
+    a: ["Being late", "Overthinking", "Existing"]
+  },
+  {
+    q: "Where was our first date?",
+    a: ["Hawksmoor", "Sune", "Equal Parts", "Elliots"]
+  },
+  {
+    q: "Highlight of 2025?",
+    a: [
+      "Oman",
+      "Dubai",
+      "Watching Chelsea beat Morecambe 5-0",
+      "Friday nights in London Fields"
+    ]
+  },
+  {
+    q: "Why you comin’ fast?",
+    a: [
+      "Can’t see me",
+      "Don’t go anywhere",
+      "Is it bleedin?"
+    ]
+  }
 ];
 
 let qIndex = 0;
@@ -94,7 +116,7 @@ function nextQ() {
   showQuiz();
 }
 
-/* ---------- FINAL GAME ---------- */
+/* ---------- FINAL CHEEKY GAME ---------- */
 let dodges = 0;
 const MAX_DODGES = 3;
 let noBtn;
@@ -114,35 +136,32 @@ function showFinal() {
   noBtn = document.getElementById("noBtn");
   const roast = document.getElementById("roast");
 
-  placeNoRandom(); // initial placement
+  placeNoRandom();
 
   noBtn.addEventListener("mouseenter", (e) => {
     if (dodges < MAX_DODGES) {
       dodges++;
-  
+
       roast.innerText = dodges === 1
         ? "Are you being serious!!"
         : "Excuse you!";
-  
+
       placeNoFarFromMouse(e.clientX, e.clientY);
     }
   });
-
 
   noBtn.addEventListener("click", () => {
     game.innerHTML = `
       <h2>😏 Unlucky…</h2>
       <p>You're stuck anyway.</p>
-      <button onclick="win()">Click to Accept fate</button>
+      <button onclick="win()">Accept fate ❤️</button>
     `;
   });
 }
 
 function placeNoRandom() {
-  const x = Math.random() * 220;
-  const y = Math.random() * 160;
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
+  noBtn.style.left = Math.random() * 220 + "px";
+  noBtn.style.top = Math.random() * 160 + "px";
 }
 
 function placeNoFarFromMouse(mouseX, mouseY) {
@@ -163,7 +182,6 @@ function placeNoFarFromMouse(mouseX, mouseY) {
     const distance = Math.sqrt(dx * dx + dy * dy);
 
     if (distance > MIN_DISTANCE) break;
-
     attempts++;
   } while (attempts < 15);
 
